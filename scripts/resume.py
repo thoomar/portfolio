@@ -5,7 +5,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.colors import HexColor
 from reportlab.lib.units import inch
 
-INK, MUTED, ACC = HexColor("#16161c"), HexColor("#55555f"), HexColor("#a86d00")
+INK, MUTED, ACC = HexColor("#16161c"), HexColor("#55555f"), HexColor("#1f6fc5")
 S = lambda name, **kw: ParagraphStyle(name, fontName=kw.pop("f", "Helvetica"), **kw)
 name = S("n", f="Helvetica-Bold", fontSize=20, leading=23, textColor=INK)
 tag = S("t", fontSize=9.6, leading=12.5, textColor=ACC)
