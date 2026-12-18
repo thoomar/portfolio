@@ -443,27 +443,41 @@ function Experience() {
 type FormState = { status: "idle" | "sending" | "sent" | "error"; message?: string };
 
 function Contact() {
-  const formId = import.meta.env.VITE_FORMSPREE_ID as string | undefined;
+  // Web3Forms access key: meant to be public, it only lets the form email Omar.
+  const accessKey = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
   const [state, setState] = useState<FormState>({ status: "idle" });
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    if (!formId) {
-      const subject = encodeURIComponent(`Hello from ${data.get("name") || "your site"}`);
-      const body = encodeURIComponent(`${data.get("message") || ""}\n\n${data.get("name") || ""} · ${data.get("email") || ""}`);
+    const name = String(data.get("name") || "");
+    const email = String(data.get("email") || "");
+    const message = String(data.get("message") || "");
+    if (!accessKey) {
+      const subject = encodeURIComponent(`Hello from ${name || "your site"}`);
+      const body = encodeURIComponent(`${message}\n\n${name} · ${email}`);
       window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
       return;
     }
+    if (data.get("botcheck")) return; // honeypot filled: quietly drop
     setState({ status: "sending" });
     try {
-      const res = await fetch(`https://formspree.io/f/${formId}`, {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Portfolio message from ${name}`,
+          from_name: "omar-portfolio",
+          name,
+          email,
+          replyto: email,
+          message,
+        }),
       });
-      if (!res.ok) throw new Error();
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) throw new Error();
       form.reset();
       setState({ status: "sent", message: "Thanks, your message is on its way. I usually reply within a day." });
     } catch {
@@ -526,7 +540,7 @@ function Contact() {
           <input id="c-email" name="email" type="email" autoComplete="email" required />
           <label htmlFor="c-msg">What do you need built?</label>
           <textarea id="c-msg" name="message" rows={5} required />
-          <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
+          <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
           <button className="btn btn-primary" type="submit" disabled={state.status === "sending"}>
             {state.status === "sending" ? "Sending…" : "Send message"}
           </button>
