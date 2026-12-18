@@ -31,7 +31,7 @@ jobs = [
   "Run production on AWS (EC2, Nginx, PM2); administer the company's Entra app registrations and AWS Organization"]),
  ("Supply Chain Manager", "Feb 2025 – Aug 2025", "Amazon · Phoenix, AZ", [
   "Oversaw end-to-end inventory flow and fulfillment for a high-volume distribution network; reduced stockouts by 18%"]),
- ("Transportation Analyst", "Jan 2024 – Jan 2025", "Amazon · Phoenix, AZ", [
+ ("Transportation Analyst", "Jan 2024 – Jul 2025", "Amazon · Phoenix, AZ", [
   "Analyzed carrier performance across 200+ routes with SQL and Python, lowering cost per package by 8%",
   "Built automated KPI dashboards that replaced 3 hours of weekly manual reporting"]),
  ("PXT Operations Center Lead (HR Assistant III)", "Feb 2022 – Jan 2024", "Amazon · Tempe, AZ", [

@@ -288,7 +288,7 @@ export const jobs: Job[] = [
     title: "Transportation Analyst",
     org: "Amazon",
     place: "Phoenix, AZ",
-    dates: "Jan 2024 – Jan 2025",
+    dates: "Jan 2024 – Jul 2025",
     track: "Analytics",
     points: [
       "Analyzed carrier performance across 200+ routes with SQL and Python, lowering cost per package by 8%",
